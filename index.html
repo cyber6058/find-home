@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每天替你看收容所</title>
+<meta name="description" content="貓狗走失後，每天比對新入所的動物。先用自己家的貓狗試試看，照片不會離開這台裝置。">
+<meta property="og:title" content="每天替你看收容所"><meta property="og:description" content="牠要是走失了，照片認得出牠嗎？現在就用自己的貓試。照片不會上傳。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230f6b4f%22/><path d=%22M8 24V10l5 4h6l5-4v14z%22 fill=%22%23fff%22/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="#know">每天替你看收容所</a>
+  <nav aria-label="步驟"><a href="#know">平常：認得牠</a><a href="#lost">走失：該做的事</a><a href="#daily">每天：替你看</a></nav>
+</header>
+<main>
+<section id="know">
+  <div class="hero">
+    <div>
+      <h1>牠要是走失了，<br>照片認得出牠嗎？</h1>
+      <p class="lead">選兩張不同天拍的照片。一張拿來找，另一張混進 <b id="n0">333</b> 隻貓裡，看找不找得回來。</p>
+      <div class="row"><button id="try" class="go" disabled>開始找</button><button id="demo">先用示範貓看一次</button></div>
+      <p id="say" role="status"></p>
+      <p class="safe">照片只在這台裝置上比對，不會上傳，也不會存下來。</p>
+    </div>
+    <div class="slots">
+      <label class="slot"><img hidden alt="你選的第一張"><span><b>拿來找</b>平常的照片</span><input type="file" accept="image/*" id="fa"></label>
+      <label class="slot"><img hidden alt="你選的第二張"><span><b>混進名單</b>另一天的照片</span><input type="file" accept="image/*" id="fb"></label>
+    </div>
+  </div>
+  <div id="out" hidden>
+    <h2 id="verdict"></h2>
+    <p id="why"></p>
+    <ol id="line"></ol>
+    <div id="advice"></div>
+  </div>
+</section>
+<section id="lost">
+  <h1>走失第一天，<br>先把該做的事排好</h1>
+  <p class="lead">填幾個條件，日期會自動算好。這裡先用 8 月的日期示範，因為名單是 8 月 16 日的存檔。</p>
+  <form id="form">
+    <label>走失日期<input type="date" id="day" required></label>
+    <label>縣市<select id="city"></select></label>
+    <label>鄉鎮市區<input id="area" list="areas" value="新店區" placeholder="例如新店區" maxlength="6"><datalist id="areas"></datalist></label>
+    <fieldset><legend>種類</legend><label><input type="radio" name="kind" value="貓" checked>貓</label><label><input type="radio" name="kind" value="狗">狗</label></fieldset>
+    <fieldset><legend>性別</legend><label><input type="radio" name="sex" value="F" checked>母</label><label><input type="radio" name="sex" value="M">公</label></fieldset>
+    <fieldset class="wide"><legend>身上有的顏色</legend><span id="furs"></span></fieldset>
+    <label>項圈顏色<input id="collar" placeholder="沒戴就留空" maxlength="8"></label>
+    <label class="tick"><input type="checkbox" id="ear">耳朵剪過一角</label>
+  </form>
+  <ol id="plan"></ol>
+  <details><summary>協尋文字，可以直接複製</summary><textarea id="post" rows="6" aria-label="協尋文字"></textarea><button id="copy">複製</button></details>
+</section>
+<section id="daily">
+  <h1 id="dh"></h1>
+  <p class="lead" id="dl"></p>
+  <div id="strip" role="img"></div>
+  <div id="sum"></div>
+  <div id="list"></div>
+  <p class="safe" id="src"></p>
+</section>
+</main>
+<footer>
+  <p>長得像不代表是同一隻，請由收容所核對晶片和特徵。晶片仍是第一道，記得更新登記電話。</p>
+  <p>示範貓照片：Tzu-Yuan Lin，<a href="https://www.kaggle.com/datasets/timost1234/cat-individuals">Cat Individual Images</a>，CC BY 4.0，已裁切縮小，編號為示範用。貓狗判斷另以 <a href="https://data.mendeley.com/datasets/v5j6m8dzhv/1">MPDD</a>（CC BY 4.0）的狗照片訓練。收容名單：農業部<a href="https://data.gov.tw/dataset/85903">動物認領養</a>，政府資料開放授權條款第 1 版。模型：Meta <a href="https://huggingface.co/facebook/dinov2-small">DINOv2-small</a>，Apache 2.0，校正與瀏覽器程式為本作品自製。</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
