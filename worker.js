@@ -33,6 +33,6 @@ async function look({ rgba, w, h }) {
   return { box, cat, light: light / (W * H), vec: Array.from(v), scores: dots(cfg.gal, cfg.galN), line: cfg.own ? mu + cfg.th * sd : cfg.th }
 }
 onmessage = async ({ data: m }) => {
-  if (m.load) try { [cfg, B] = await Promise.all([fetch('match.json').then(r => r.json()), fetch('match.bin').then(r => r.arrayBuffer())]); postMessage({ ready: await load('./', p => postMessage({ part: p })) }) } catch (e) { postMessage({ fail: '模型沒有下載完成，請檢查網路後再試。' }) }
+  if (m.load) try { const [params, weights, mode] = await Promise.all([fetch('match.json').then(r => r.json()), fetch('match.bin').then(r => {if(!r.ok) throw Error();return r.arrayBuffer()}), load('./', p => postMessage({ part: p }))]); cfg=params; B=weights; postMessage({ready:mode}) } catch (e) { postMessage({ fail: '模型沒有下載完成，請檢查網路後再試。' }) }
   else try { postMessage({ id: m.id, ...await look(m) }) } catch (e) { postMessage({ id: m.id, error: '這張照片處理失敗，請換一張再試。' }) }
 }

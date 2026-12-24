@@ -173,9 +173,10 @@ async function startGpu() {
 }
 
 export async function load(base, tell = () => {}) {
-  const meta = await (await fetch(base + 'model.json')).json(), r = await fetch(base + 'model.bin'); if (!r.ok) throw Error('讀不到模型')
+  const [meta,r] = await Promise.all([fetch(base+'model.json').then(r=>r.json()),fetch(base+'model.bin')]); if (!r.ok) throw Error('讀不到模型')
   const all = new Uint8Array(meta.bytes), rd = r.body.getReader(); let n = 0
   for (;;) { const { done, value } = await rd.read(); if (done) break; all.set(value, n); n += value.length; tell(n / meta.bytes) }
+  if(n !== meta.bytes) throw Error('辨識模型下載不完整')
   open(all.buffer, meta.tensors)
   try { gpu = meta.forceCpu ? null : await startGpu() } catch (e) { gpu = null }
   return gpu ? 'gpu' : 'cpu'

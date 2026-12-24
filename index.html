@@ -4,67 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>每天替你看收容所</title>
-<meta name="description" content="貓狗走失後，每天比對新入所的動物。先用自己家的貓狗試試看，照片不會離開這台裝置。">
-<meta property="og:title" content="每天替你看收容所"><meta property="og:description" content="牠要是走失了，照片認得出牠嗎？現在就用自己的貓試。照片不會上傳。">
+<meta name="description" content="查農業部收容名單，將無照片的貓狗按電話整理。走失前也能私下試試自家貓的照片。">
+<meta property="og:title" content="每天替你看收容所"><meta property="og:description" content="即使沒有照片，也能從收容編號和備註找到線索，知道該先問哪一間。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230f6b4f%22/><path d=%22M8 24V10l5 4h6l5-4v14z%22 fill=%22%23fff%22/></svg>">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="contacts.css">
 </head>
 <body>
 <header>
-  <a class="name" href="#know">每天替你看收容所</a>
-  <nav aria-label="步驟"><a href="#know">平常：認得牠</a><a href="#lost">走失：該做的事</a><a href="#daily">每天：替你看</a></nav>
+  <a class="name" href="#daily">每天替你看收容所</a>
+  <nav aria-label="步驟"><a href="#daily">查名單</a><a href="#calls">聯絡清單</a><a href="#lost">走失計畫</a><a href="#know">試貓照片</a></nav>
 </header>
 <main>
+<section id="daily">
+  <div class="intro">
+    <div>
+      <div class="stamp" id="stamp">讀取農業部名單…</div>
+      <h1>收容所沒放照片，<br>先問哪一間？</h1>
+      <p class="lead" id="case">用建檔日期、性別和毛色縮小範圍。先問同區的收容所，一次核對多個編號。</p>
+      <div class="row"><a class="go jump" href="#calls" id="jump">看聯絡清單</a><button id="change">改走失條件</button></div>
+    </div>
+    <div class="board">
+      <div class="brow"><span id="window"></span><span id="mode"></span></div>
+      <h2 id="dh" aria-live="polite">正在整理候選…</h2>
+      <div id="strip" role="img"></div>
+      <div id="sum"></div>
+    </div>
+  </div>
+  <div class="switch"><div class="tabs" role="group" aria-label="名單版本"><button id="recent" aria-pressed="true">最新名單</button><button id="archive" aria-pressed="false">8 月案例回放</button></div>
+  <span id="fresh" role="status"></span><button id="refresh" hidden>更新名單</button></div>
+  <p id="dl"></p>
+  <details id="conditions"><summary>調整走失條件</summary>
+  <form id="form">
+    <label>走失日期<input type="date" id="day" required></label>
+    <label>縣市<select id="city"></select></label>
+    <label>鄉鎮市區<input id="area" list="areas" value="新店區" placeholder="例如新店區" maxlength="6"><datalist id="areas"></datalist></label>
+    <fieldset><legend>種類</legend><label><input type="radio" name="kind" value="貓" checked>貓</label><label><input type="radio" name="kind" value="狗">狗</label></fieldset>
+    <fieldset><legend>性別</legend><label><input type="radio" name="sex" value="F" checked>母</label><label><input type="radio" name="sex" value="M">公</label><label><input type="radio" name="sex" value="U">不限</label></fieldset>
+    <fieldset class="wide"><legend>身上有的顏色</legend><span id="furs"></span></fieldset>
+    <label>項圈顏色<input id="collar" placeholder="沒戴就留空" maxlength="8"></label>
+    <label>剪耳<select id="ear"><option value="">不確定</option><option value="no">未剪耳</option><option value="yes">已剪耳</option></select></label><label class="tick"><input type="checkbox" id="wide">也看其他縣市</label>
+  </form>
+    <div class="row"><button class="go" id="view">查看符合條件的名單</button><button id="clearForm">還原示範條件</button></div>
+  </details>
+  <div class="range"><button id="prev">前 14 天</button><span id="dates"></span><button id="next">後 14 天</button></div>
+  <div id="failure" hidden role="alert"></div>
+</section>
+<section id="calls">
+  <div class="heading"><div><div class="stamp" id="calltag">無照片候選</div><h1 id="calltitle">聯絡清單</h1></div><span id="progress" role="status"></span></div>
+  <p id="callnote"></p>
+  <div id="groups"></div>
+  <div id="storeline"><span id="persist">進度只存在這台裝置，新增候選會重新列為待詢問。</span><button id="reset">清除本次進度</button></div>
+  <div id="withphoto"><h2 id="photos">有照片的候選</h2><p>請點官方照片自行比對，再請收容所核對晶片。這份清單沒有用 AI 篩掉照片。</p><div id="list"></div></div>
+  <p id="src" class="safe"></p>
+</section>
+<section id="lost">
+  <h1>走失那天，先做什麼？</h1>
+  <p class="lead" id="planlead"></p>
+  <ol id="plan"></ol>
+  <details><summary>檢查並複製協尋文字</summary><textarea id="post" rows="6" aria-label="協尋文字"></textarea><button id="copy">複製協尋文</button></details>
+  <p class="safe">申報方式與期限請核對<a href="https://law.moa.gov.tw/LawContent.aspx?id=FL014741" target="_blank" rel="noreferrer">農業部《寵物登記管理辦法》第 7 條</a>。變更條件會重新產生文字。</p>
+</section>
 <section id="know">
   <div class="hero">
     <div>
-      <h1>牠要是走失了，<br>照片認得出牠嗎？</h1>
-      <p class="lead">選兩張不同天拍的照片。一張拿來找，另一張混進 <b id="n0">333</b> 隻貓裡，看找不找得回來。</p>
-      <div class="row"><button id="try" class="go" disabled>開始找</button><button id="demo">先用示範貓看一次</button></div>
+      <h1>先試試看，<br>哪張貓照好辨認？</h1>
+      <p class="lead">選同一隻貓不同天的照片。一張拿來找，另一張混進 <b id="n0">333</b> 隻測試貓裡。實際收容名單另外查詢。</p>
+      <div class="row"><button id="try" class="go" disabled>比對這兩張</button><button id="demo">快速看示範</button><button id="clearInput" hidden>清除自選照片</button></div>
       <p id="say" role="status"></p>
-      <p class="safe">照片只在這台裝置上比對，不會上傳，也不會存下來。</p>
+      <p class="safe">示範直接回放，免載模型。自選照片才會載入約 24 MB 的模型。照片只在裝置上比對，不上傳、不儲存。</p>
     </div>
     <div class="slots">
       <label class="slot"><img hidden alt="你選的第一張"><span><b>拿來找</b>平常的照片</span><input type="file" accept="image/*" id="fa"></label>
       <label class="slot"><img hidden alt="你選的第二張"><span><b>混進名單</b>另一天的照片</span><input type="file" accept="image/*" id="fb"></label>
     </div>
   </div>
-  <div id="out" hidden>
+  <div id="out" hidden><div class="stamp" id="resultmode"></div>
     <h2 id="verdict"></h2>
     <p id="why"></p>
     <ol id="line"></ol>
-    <div id="advice"></div>
+    <div id="advice"></div><button id="clearPhoto">清除照片</button>
   </div>
-</section>
-<section id="lost">
-  <h1>走失第一天，<br>先把該做的事排好</h1>
-  <p class="lead">填幾個條件，日期會自動算好。這裡先用 8 月的日期示範，因為名單是 8 月 16 日的存檔。</p>
-  <form id="form">
-    <label>走失日期<input type="date" id="day" required></label>
-    <label>縣市<select id="city"></select></label>
-    <label>鄉鎮市區<input id="area" list="areas" value="新店區" placeholder="例如新店區" maxlength="6"><datalist id="areas"></datalist></label>
-    <fieldset><legend>種類</legend><label><input type="radio" name="kind" value="貓" checked>貓</label><label><input type="radio" name="kind" value="狗">狗</label></fieldset>
-    <fieldset><legend>性別</legend><label><input type="radio" name="sex" value="F" checked>母</label><label><input type="radio" name="sex" value="M">公</label></fieldset>
-    <fieldset class="wide"><legend>身上有的顏色</legend><span id="furs"></span></fieldset>
-    <label>項圈顏色<input id="collar" placeholder="沒戴就留空" maxlength="8"></label>
-    <label class="tick"><input type="checkbox" id="ear">耳朵剪過一角</label>
-  </form>
-  <ol id="plan"></ol>
-  <details><summary>協尋文字，可以直接複製</summary><textarea id="post" rows="6" aria-label="協尋文字"></textarea><button id="copy">複製</button></details>
-</section>
-<section id="daily">
-  <h1 id="dh"></h1>
-  <p class="lead" id="dl"></p>
-  <div id="strip" role="img"></div>
-  <div id="sum"></div>
-  <div id="list"></div>
-  <p class="safe" id="src"></p>
 </section>
 </main>
 <footer>
   <p>長得像不代表是同一隻，請由收容所核對晶片和特徵。晶片仍是第一道，記得更新登記電話。</p>
-  <p>示範貓照片：Tzu-Yuan Lin，<a href="https://www.kaggle.com/datasets/timost1234/cat-individuals">Cat Individual Images</a>，CC BY 4.0，已裁切縮小，編號為示範用。貓狗判斷另以 <a href="https://data.mendeley.com/datasets/v5j6m8dzhv/1">MPDD</a>（CC BY 4.0）的狗照片訓練。收容名單：農業部<a href="https://data.gov.tw/dataset/85903">動物認領養</a>，政府資料開放授權條款第 1 版。模型：Meta <a href="https://huggingface.co/facebook/dinov2-small">DINOv2-small</a>，Apache 2.0，校正與瀏覽器程式為本作品自製。</p>
+  <p>示範貓照片取自 Tzu-Yuan Lin，<a href="https://www.kaggle.com/datasets/timost1234/cat-individuals">Cat Individual Images</a>，CC BY 4.0，已裁切縮小，編號為示範用。貓狗判斷另以 <a href="https://data.mendeley.com/datasets/v5j6m8dzhv/1">MPDD</a>（CC BY 4.0）的狗照片訓練。收容名單出自農業部<a href="https://data.gov.tw/dataset/85903">動物認領養</a>，政府資料開放授權條款第 1 版。模型採用 Meta <a href="https://huggingface.co/facebook/dinov2-small">DINOv2-small</a>，Apache 2.0，校正與瀏覽器程式為本作品自製。</p>
 </footer>
-<script type="module" src="app.js"></script>
+<script src="app.js"></script>
+<script src="search.js"></script>
 </body>
 </html>
